@@ -3,138 +3,85 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Market Dashboard</title>
+    <title>Real-Time Market Dashboard</title>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const endpoints = {
+                sectors: "https://api.example.com/market/sectors",
+                styles: "https://api.example.com/market/styles",
+                cryptocurrencies: "https://api.example.com/market/cryptocurrencies",
+                indices: "https://api.example.com/market/indices",
+            };
+
+            async function fetchData(endpoint) {
+                try {
+                    const response = await fetch(endpoint);
+                    if (!response.ok) throw new Error(`Error fetching data from ${endpoint}`);
+                    return await response.json();
+                } catch (error) {
+                    console.error(error);
+                    return null;
+                }
+            }
+
+            async function updateDashboard() {
+                for (const [category, url] of Object.entries(endpoints)) {
+                    const data = await fetchData(url);
+                    if (data) {
+                        renderData(category, data);
+                    } else {
+                        console.error(`Unable to update ${category} data.`);
+                    }
+                }
+            }
+
+            function renderData(category, data) {
+                const section = document.getElementById(category);
+                if (!section) {
+                    console.error(`Section for ${category} not found.`);
+                    return;
+                }
+
+                section.innerHTML = ""; // Clear previous content
+
+                data.forEach(item => {
+                    const div = document.createElement("div");
+                    div.className = "data-item";
+                    div.innerText = `${item.name}: ${item.value}`;
+                    section.appendChild(div);
+                });
+            }
+
+            updateDashboard();
+            setInterval(updateDashboard, 60000); // Refresh data every minute
+        });
+    </script>
     <style>
         body {
-            background-color: black;
-            color: white;
             font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 20px;
         }
-        h1 {
-            text-align: center;
-        }
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 20px 0;
-        }
-        thead {
-            background-color: #333;
-        }
-        th, td {
-            padding: 10px;
-            border: 1px solid #444;
-            text-align: center;
+        .data-item {
+            margin: 10px 0;
         }
     </style>
 </head>
 <body>
-    <h1>Market Dashboard</h1>
+    <h1>Real-Time Market Dashboard</h1>
 
-    <h2>US Stock Market Performance</h2>
-    <table>
-        <thead>
-            <tr>
-                <th>Sector</th>
-                <th>1-Day</th>
-                <th>1-Week</th>
-                <th>1-Month</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td>Technology</td>
-                <td>-</td>
-                <td>-</td>
-                <td>-</td>
-            </tr>
-            <tr>
-                <td>Healthcare</td>
-                <td>-</td>
-                <td>-</td>
-                <td>-</td>
-            </tr>
-        </tbody>
-    </table>
+    <section id="sectors">
+        <h2>Sectors</h2>
+    </section>
 
-    <h2>Relative Style Factor Performance</h2>
-    <table>
-        <thead>
-            <tr>
-                <th>Factor</th>
-                <th>1-Day</th>
-                <th>1-Week</th>
-                <th>1-Month</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td>Value vs Growth</td>
-                <td>-</td>
-                <td>-</td>
-                <td>-</td>
-            </tr>
-            <tr>
-                <td>LargeCap vs SmallCap</td>
-                <td>-</td>
-                <td>-</td>
-                <td>-</td>
-            </tr>
-        </tbody>
-    </table>
+    <section id="styles">
+        <h2>Styles</h2>
+    </section>
 
-    <h2>Crypto Performance</h2>
-    <table>
-        <thead>
-            <tr>
-                <th>Cryptocurrency</th>
-                <th>1-Day</th>
-                <th>1-Week</th>
-                <th>1-Month</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td>Bitcoin</td>
-                <td>-</td>
-                <td>-</td>
-                <td>-</td>
-            </tr>
-            <tr>
-                <td>Ethereum</td>
-                <td>-</td>
-                <td>-</td>
-                <td>-</td>
-            </tr>
-        </tbody>
-    </table>
+    <section id="cryptocurrencies">
+        <h2>Cryptocurrencies</h2>
+    </section>
 
-    <h2>World Indices Performance</h2>
-    <table>
-        <thead>
-            <tr>
-                <th>Index</th>
-                <th>1-Day</th>
-                <th>1-Week</th>
-                <th>1-Month</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td>S&P 500</td>
-                <td>-</td>
-                <td>-</td>
-                <td>-</td>
-            </tr>
-            <tr>
-                <td>NASDAQ</td>
-                <td>-</td>
-                <td>-</td>
-                <td>-</td>
-            </tr>
-        </tbody>
-    </table>
+    <section id="indices">
+        <h2>Indices</h2>
+    </section>
 </body>
 </html>
